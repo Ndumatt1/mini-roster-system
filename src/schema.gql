@@ -1,0 +1,80 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Shift {
+  id: ID!
+  date: String!
+  startTime: String!
+  endTime: String!
+  label: String
+  seriesId: String
+  assignments: [Assignment!]
+}
+
+type Assignment {
+  id: ID!
+  shift: Shift
+  user: User
+  userId: String
+  status: AssignmentStatus!
+  declineReason: String
+}
+
+enum AssignmentStatus {
+  OPEN
+  ASSIGNED
+  DECLINED
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  role: String
+}
+
+type Query {
+  users: [User!]!
+  user(id: String!): User!
+  shifts: [Shift!]!
+  shift(id: String!): Shift!
+  openShifts: [Assignment!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User
+  updateUser(currentUserId: String!, id: String!, input: UpdateUserInput!): User!
+  removeUser(currentUserId: String!, id: String!): Boolean!
+  createShift(currentUserId: String!, input: CreateShiftInput!): [Shift!]!
+  deleteShift(currentUserId: String!, id: String!): Boolean!
+  assignUserToShift(currentUserId: String!, assignmentId: String!, userId: String!): Assignment!
+  unassignAssignment(currentUserId: String!, assignmentId: String!): Assignment!
+  markCannotAttend(currentUserId: String!, assignmentId: String!, reason: String!): Assignment!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  role: String
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  role: String
+}
+
+input CreateShiftInput {
+  date: String!
+  startTime: String!
+  endTime: String!
+  label: String
+  repeat: RepeatInput
+  assignUserId: String
+}
+
+input RepeatInput {
+  count: Float
+  intervalDays: Float
+}
