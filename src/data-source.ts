@@ -14,4 +14,7 @@ export const typeOrmConfig: TypeOrmModuleOptions = {
   logging: true,
   entities: [User, Shift, Assignment],
   migrations: ['dist/migrations/*.js'],
+  ssl: {
+    rejectUnauthorized: false
+  }
 };
